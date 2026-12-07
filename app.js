@@ -218,7 +218,7 @@ document.addEventListener('timeupdate',e=>{if(e.target.tagName!=='AUDIO')return;
 document.addEventListener('error',e=>{if(e.target.tagName!=='AUDIO')return;const d=document.querySelector('#audio-duration-'+e.target.dataset.track);if(d)d.textContent='音频未加载，请联网重试';},true);
 function makeItem(w,mode='read',cloze=null){return {id:w.id,mode,options:C.options(w,D.words),...(cloze?{phrase:cloze[0],target:cloze[1],hint:cloze[2]}:{})};}
 function start(mode,opts={}){if(mode==='sentence'){navigate('sentence');return;}const p=plan();let items;
- if(mode==='review'){items=dueWords().filter(id=>byId[id]).map(id=>{const last=[...allAttempts()].reverse().find(a=>a.id===id&&(!a.correct||a.helped));const cl=D.sentences.flatMap(s=>s.cloze).find(q=>word(q[1])?.id===id);return makeItem(byId[id],last?.mode==='cloze'&&cl?'cloze':'read',last?.mode==='cloze'?cl:null)});if(!items.length){toast('暂时没有到期词，去词卡里自由练习吧。');return;}}
+ if(mode==='review'){items=dueWords().filter(id=>byId[id]).map(id=>{const last=[...allAttempts()].reverse().find(a=>a.id===id&&(!a.correct||a.helped));const cl=D.sentences.flatMap(s=>s.cloze).find(q=>word(q[1])?.id===id),wasCloze=last?.mode==='cloze'||last?.questionMode==='cloze';return makeItem(byId[id],wasCloze&&cl?'cloze':'read',wasCloze?cl:null)});if(!items.length){toast('暂时没有到期词，去词卡里自由练习吧。');return;}}
  else if(mode==='cloze')items=p.lessons.flatMap(l=>l.cloze).filter(c=>word(c[1])).map(c=>makeItem(word(c[1]),'cloze',c));
  else items=(opts.words||p.words).map(w=>makeItem(w));
  if(!items.length){toast('没有可练习的当天词语。');return;}
@@ -238,7 +238,7 @@ function session(){const a=state.active;if(!a){navigate('today');return;}if(a.in
 function answer(correct,answerText,chosen=null){const a=state.active;if(!a||a.answered)return;const q=a.items[a.index];if(a.mode==='assessment'){
  a.results.push({id:q.id,mode:q.mode,correct});a.index++;a.heard=false;save();session();return;
  }
- a.answered=true;a.lastCorrect=correct;a.lastAnswer=answerText;a.chosen=chosen;a.results.push({id:q.id,correct,helped:a.helped,mode:q.mode});recordWord(state,{id:q.id,correct,mode:a.mode==='cards'?'card':q.mode==='cloze'?'cloze':a.mode==='review'?'review':'read',helped:a.helped,answer:answerText,day:a.day});save();render();
+ a.answered=true;a.lastCorrect=correct;a.lastAnswer=answerText;a.chosen=chosen;a.results.push({id:q.id,correct,helped:a.helped,mode:q.mode});recordWord(state,{id:q.id,correct,mode:a.mode==='cards'?'card':a.mode==='review'?'review':q.mode==='cloze'?'cloze':'read',helped:a.helped,answer:answerText,day:a.day});if(a.mode==='review'&&q.mode==='cloze'){const attempts=q.id.startsWith('v92-')?state.v92Attempts:state.attempts;attempts[attempts.length-1].questionMode='cloze';}save();render();
 }
 function next(){const a=state.active;if(!a||!a.answered)return;a.index++;a.answered=false;a.helped=false;a.revealed=false;a.heard=false;a.chosen=null;a.lastAnswer='';save();render();}
 function sessionEnd(){const a=state.active;if(!a)return;stopAudio();const correct=a.results.filter(r=>r.correct&&!r.helped).length;
@@ -430,5 +430,6 @@ async function checkAudioCache(){if('caches'in window){try{window.audioCacheRead
 if('serviceWorker'in navigator&&window.isSecureContext){navigator.serviceWorker.ready.then(checkAudioCache);navigator.serviceWorker.addEventListener('controllerchange',checkAudioCache);}
 render();
 })();
+
 
 
