@@ -1,6 +1,6 @@
 const PREFIX='ket-garden-scope-'+encodeURIComponent(new URL(self.registration.scope).pathname)+'-';
-const CACHE=PREFIX+'v9.2.4-review';
-const FILES=['./','./index.html','./style.css','./v9-theme.css?v=9.2.3','./v9-handwriting.js?v=9.2.3','./assets/hero.webp','./assets/words.webp','./assets/listen.webp','./assets/spell.webp','./assets/review.webp','./data.js','./lessons-08-16.js?v=9.2.4','./core.js','./core.js?v=9.2.4','./question-bank.js','./cloud.js','./app.js','./app.js?v=9.2.4','./manifest.webmanifest','./icon.svg','./icon-192.png','./icon-512.png','./audio/clips/manifest.json',...['08','09','10','11','12','13','14','15','16'].map(id=>`./audio/clips/sentence-${id}.mp3`),...['03','04','05','06','07','08','09','10','11','12','13','14','15','16'].map(id=>`./audio/sentence-${id}.mp3`)];
+const CACHE=PREFIX+'v9-github-local1';
+const FILES=['./index.html','./style.css','./v9-theme.css?v=ipad-course2','./v9-handwriting.js?v=9.2.3','./assets/hero.webp','./assets/words.webp','./assets/listen.webp','./assets/spell.webp','./assets/review.webp','./data.js','./lessons-08-16.js?v=9.2.4','./lessons-17-30.js?v=audio1','./audio-17-30-map.js?v=1','./lessons-31-50.js?v=1','./audio-31-50-map.js?v=1','./core.js','./core.js?v=lessons3150','./question-bank.js','./app.js?v=yesterday1','./app.js','./app.js?v=9.2.4','./manifest.webmanifest','./icon.svg','./icon-192.png','./icon-512.png','./audio/clips/manifest.json',...['08','09','10','11','12','13','14','15','16','17','18','19','20','21','22','23','24','25','26','27','28','29','30'].map(id=>`./audio/clips/sentence-${id}.mp3`),...['03','04','05','06','07','08','09','10','11','12','13','14','15','16'].map(id=>`./audio/sentence-${id}.mp3`)];
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(async cache=>{await cache.addAll(FILES);const manifest=await (await fetch('./audio/clips/manifest.json')).json();const clips=[...Object.values(manifest.sentences),...Object.values(manifest.words)].map(item=>`./audio/clips/${item.file}`);await cache.addAll(clips);}).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith(PREFIX)&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
 function byteRange(value,size){
@@ -16,9 +16,12 @@ async function cachedRange(request,cached){
 }
 self.addEventListener('fetch',event=>{
  if(event.request.method!=='GET'||new URL(event.request.url).origin!==self.location.origin)return;
+ // Navigation must remain a navigation request: CloudBase can mark ordinary HTML fetches as downloads.
+ if(event.request.mode==='navigate')return;
  event.respondWith(caches.open(CACHE).then(cache=>cache.match(event.request).then(cached=>{
    if(cached)return event.request.headers.has('Range')?cachedRange(event.request,cached):cached;
-   return fetch(event.request).catch(()=>event.request.mode==='navigate'?cache.match('./index.html'):Response.error());
+   return fetch(event.request).catch(()=>Response.error());
  })));
 });
+
 

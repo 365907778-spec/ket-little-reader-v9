@@ -58,6 +58,34 @@ button{border-radius:13px;background:#eaf5ff;color:#244671}button:hover:not(:dis
 .v91-microphone{background:linear-gradient(135deg,#edfaff,#edf9eb);border:1px solid #d4eced;border-radius:20px;text-align:center;padding:23px 12px;margin-bottom:22px}.v91-mic-icon{font-size:46px}.v91-microphone .row{justify-content:center}.v91-transcript-label{display:block;font-weight:700}.v91-transcript-label textarea{display:block;width:100%;margin-top:7px}.v91-voice-result{margin-top:19px}.v91-voice-result ul{padding-left:22px}.v91-oral-page button:disabled{opacity:.5;cursor:not-allowed}
 @media(max-width:900px){.v91-course-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:560px){.v91-course-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.v91-sentence-picker{padding:15px}.v91-oral-page .row{flex-wrap:wrap}.v91-oral-page button{width:100%}}
 
+/* Compact, touch-friendly home; opening the course list expands naturally. */
+.v91-sentence-picker>summary,.v91-practiced>summary,.v9-summary-fold>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:800;color:#2d5b8c}
+.v91-sentence-picker>summary::-webkit-details-marker,.v91-practiced>summary::-webkit-details-marker,.v9-summary-fold>summary::-webkit-details-marker{display:none}
+.v91-sentence-picker>summary{min-height:44px}.v91-practiced{margin-top:14px;border-top:1px solid #dcebee;padding-top:12px}.v91-practiced>summary{min-height:44px}
+.v9-summary-fold{margin-top:12px;background:#fff;border:1px solid #e0edf7;border-radius:18px}.v9-summary-fold>summary{padding:12px 18px;min-height:48px}.v9-summary-fold .v9-summary-row{padding:0 12px 12px;margin:0}
+@media(min-width:701px) and (max-width:1366px){
+ .v9-welcome{min-height:108px;max-height:none;grid-template-columns:1fr 1fr;gap:12px;padding:12px 20px}
+ .v9-welcome-copy h1{font-size:26px}.v9-sprout,.v9-motto,.v9-hero-art,.v9-streak>p{display:none}.v9-english{font-size:13px;margin:2px 0}.v91-hero-lesson{font-size:13px;margin:3px 0 0}
+ .v9-streak{min-width:0;width:100%;max-width:330px;padding:8px 12px;display:flex;align-items:center;gap:10px}.v9-streak-top{gap:6px;min-width:96px;font-size:12px}.v9-streak-top>span:first-child{font-size:18px}.v9-streak-top strong{font-size:20px}.v9-medal{display:none}.v9-week{margin:0;flex:1}.v9-week-day b{width:23px;height:23px;margin-bottom:1px}.v9-week-day small{font-size:10px}
+ .v91-sentence-picker{margin:9px 0;padding:4px 16px}.v9-learning-block{margin-top:9px;padding:12px 15px}.v9-today-title{margin-bottom:8px;gap:8px}.v9-today-caption{min-width:0}.v9-today-caption h2{font-size:18px}.v9-continue{min-height:44px;font-size:15px;padding:7px 18px}.v9-sprouts{display:none}.v92-skill-hint{margin:4px 0 8px;font-size:12px}
+ .v9-features{gap:9px;grid-template-columns:repeat(4,minmax(0,1fr))}.v9-feature{min-height:120px;padding-bottom:8px;border-radius:15px}.v9-feature img{height:54px}.v9-feature>span{padding:4px 35px 0 10px}.v9-feature strong{font-size:15px}.v9-feature small{font-size:11px;margin-top:1px}.v9-feature>b{width:27px;height:27px;right:7px;bottom:8px;font-size:15px}
+ .v9-summary-fold{margin-top:8px}.v9-summary-fold>summary{min-height:42px;padding:8px 15px}.v9-full-plan{margin-top:8px}.v9-full-plan summary{padding:10px 15px}.v9-source-note{display:none}#view{padding-top:2px}
+}
+
+/* Keep a useful row of courses visible while the rest stays foldable. */
+.v91-picker-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#2d5b8c}
+.v91-course-row{display:flex;gap:8px;overflow-x:auto;padding:6px 2px;overscroll-behavior-inline:contain;-webkit-overflow-scrolling:touch}
+.v91-course-row .v91-course{flex:1 0 145px;min-width:145px;min-height:54px;padding:7px 10px;border-radius:12px}
+.v91-more-courses>summary{cursor:pointer;min-height:38px;display:flex;align-items:center;color:#2d5b8c;font-weight:800;list-style:none}
+.v91-more-courses>summary::-webkit-details-marker{display:none}
+@media(max-width:1366px){
+ .v9-feature img{height:auto;width:100%;aspect-ratio:13 / 5;object-fit:contain;object-position:center}
+}
+@media(min-width:701px) and (max-width:1366px){
+ .v91-sentence-picker{padding:5px 14px}.v91-picker-heading{font-size:13px}.v91-course-row .v91-course{min-height:48px}.v91-more-courses>summary{min-height:30px;font-size:12px}
+ .v9-feature{min-height:0}.v9-feature>span{padding-top:3px}.v9-feature small{line-height:1.25}.v9-summary-fold>summary,.v9-full-plan summary{min-height:38px;padding:6px 14px}
+}
+
 /* V9.2 daily card completion markers, kept unobtrusive */
 .v92-skill-state{display:inline-block;font-size:12px;font-style:normal;font-weight:700;color:#31725b;margin-top:5px}
 .v92-skill-hint{margin:0 0 12px;color:#506c69;font-size:13px;background:#effbf0;border-radius:11px;padding:8px 12px}
