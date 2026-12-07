@@ -90,3 +90,5 @@ button{border-radius:13px;background:#eaf5ff;color:#244671}button:hover:not(:dis
 .v92-skill-state{display:inline-block;font-size:12px;font-style:normal;font-weight:700;color:#31725b;margin-top:5px}
 .v92-skill-hint{margin:0 0 12px;color:#506c69;font-size:13px;background:#effbf0;border-radius:11px;padding:8px 12px}
 .v9-feature .v92-skill-state{line-height:1.4}
+
+.review-word-audio{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:4px}.review-word-audio:focus-visible{outline:3px solid #6954ab;outline-offset:4px;border-radius:3px}
