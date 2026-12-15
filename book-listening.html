@@ -13,12 +13,14 @@
 <h1>全真模拟训练 1</h1>
 <p class="intro">KET 听力 · 25 题 · 可以分几次完成</p>
 <section class="panel" aria-labelledby="audio-heading">
-<h2 id="audio-heading">先准备这套题的原音</h2>
-<p>如果已有配套音频，可以在这里选择文件播放；也可以用其他设备扫码播放书上的原音。</p>
-<label for="audio-file">选择本设备上的音频文件</label><br>
+<h2 id="audio-heading">播放配套原音</h2>
+<p>可以暂停、拖动进度条或重复收听。</p>
+<audio id="audio-player" controls preload="metadata" src="%E5%85%A8%E7%9C%9F%E6%A8%A1%E6%8B%9F%E8%AF%95%E9%A2%98%201.mp3">当前浏览器不支持音频播放。</audio>
+<p id="audio-status" class="notice" role="status">正在使用这套题的配套音频。</p>
+<label for="audio-file">也可以选择本设备上的其他音频文件</label><br>
 <input id="audio-file" type="file" accept="audio/*,.mp3,.m4a,.wav,.ogg">
-<audio id="audio-player" controls hidden></audio>
-<p class="notice">音频只在当前设备播放，不会上传；重新打开页面后需重新选择。题目答案尚未核对，因此目前不提供自动评分。</p>
+<button id="audio-reset" type="button">切回配套原音</button>
+<p class="notice">选择的本地音频不会上传，重新打开页面后会使用配套原音。题目答案尚未核对，因此目前不提供自动评分。</p>
 </section>
 <p id="progress" class="progress" aria-live="polite"></p>
 <p id="storage-status" class="muted">作答会保存在当前设备的浏览器中。</p>
@@ -50,6 +52,10 @@ box.appendChild(field);section.appendChild(box);
 });host.appendChild(section);
 });
 update();
-var picker=document.getElementById('audio-file'),player=document.getElementById('audio-player');picker.addEventListener('change',function(){if(audioUrl){URL.revokeObjectURL(audioUrl);audioUrl=null}if(picker.files&&picker.files[0]){audioUrl=URL.createObjectURL(picker.files[0]);player.src=audioUrl;player.hidden=false}else{player.removeAttribute('src');player.hidden=true;player.load()}});
+var picker=document.getElementById('audio-file'),player=document.getElementById('audio-player'),audioStatus=document.getElementById('audio-status');
+function useOriginalAudio(){player.pause();if(audioUrl){URL.revokeObjectURL(audioUrl);audioUrl=null}picker.value='';player.src='%E5%85%A8%E7%9C%9F%E6%A8%A1%E6%8B%9F%E8%AF%95%E9%A2%98%201.mp3';player.load();audioStatus.textContent='正在使用这套题的配套音频。'}
+picker.addEventListener('change',function(){if(!picker.files||!picker.files[0])return;player.pause();if(audioUrl){URL.revokeObjectURL(audioUrl);audioUrl=null}audioUrl=URL.createObjectURL(picker.files[0]);player.src=audioUrl;player.load();audioStatus.textContent='正在使用本设备选择的音频。'});
+document.getElementById('audio-reset').addEventListener('click',useOriginalAudio);
+player.addEventListener('error',function(){audioStatus.textContent='音频暂时无法播放，请检查网络后重试，或选择本设备上的音频文件。'});
 })();
 </script></body></html>
