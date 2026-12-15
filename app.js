@@ -109,7 +109,7 @@ function startDailyBoost(skill){
 function stopOralRecognition(){if(oralRecognition){try{oralRecognition.abort();}catch{}}oralRecognition=null;oralRecognizing=false;}
 let listeningMount=null;
 function ketListeningPage(){
- view.innerHTML='<div class="heading"><div><h1>可选练习</h1><p class="muted">想练的时候再来，不计入每日必做。</p></div></div><div id="ket-listening-host"></div>';
+ view.innerHTML='<div class="heading"><div><h1>可选练习</h1><p class="muted">想练的时候再来，不计入每日必做。</p></div></div><p><a class="button" href="book-listening.html">打开书本听力：全真模拟训练 1</a></p><div id="ket-listening-host"></div>';
  if(!globalThis.KETListening){document.querySelector('#ket-listening-host').textContent='听力练习暂时无法加载，请联网刷新后再试。';return;}
  listeningMount=globalThis.KETListening.mount(document.querySelector('#ket-listening-host'),{
   readHistory:()=>Array.isArray(state.ketListeningAttempts)?state.ketListeningAttempts:[],
