@@ -50,11 +50,12 @@ function nav(){
  options();
 }
 function shutdown(){
+ oral?.stop();
  const a=$('track');if(a)a.pause();
  if(window.speechSynthesis)window.speechSynthesis.cancel();
 }
 function openDay(n,t,focus=true){
- shutdown();day=days[n-1]||days[0];state=read(day);
+ oral?.leave();shutdown();day=days[n-1]||days[0];state=read(day);
  const list=tasks(day);
  tab=list.includes(t)?t:list.find(k=>!state[k]?.done)||list[0];
  if(!state[tab])state[tab]={a:{},checks:{}};
@@ -136,19 +137,7 @@ function writing(){
  s+=steps.map((x,j)=>check(j,x)).join('')+check(3,'已数过单词，至少 '+w.num+' 词，并检查了时态、大小写和标点。')+check(4,'我在纸上重写了一句，让意思更清楚。')+'</div>';
  return s;
 }
-function oral(){
- const story=day.write?.pic>=0;
- const hint=story?'每幅图先说一句，试着用 Then、Finally 连起来。':day.k===5?'接住对方的话，说出自己的选择和理由，最后问对方一个问题。':day.speak[2];
- let s='<p class="sub">独立回答一次，再听参考回答。用自己的经历说第二遍。</p><div class="info"><div class="titleline"><b>听问题，自己回答</b>'+play('prompt','听问题')+'</div>'+para(day.speak[0])+'</div>';
- if(story){
-  const n=day.write.pic;
-  s+='<div class="story"><img src="daily62/story'+Math.ceil(n/3)+'.webp" style="transform:translateY(-'+(n?(n-1)%3:0)*100/3+'%)" alt="看这三幅图说故事"></div>';
- }
- s+=details('需要一点提示', '<p>'+safe(hint)+'</p>');
- if(!task.show)return s+'<div class="actions">'+btn('show','我说完了，看示范')+'</div>';
- s+='<div class="guide"><div class="titleline"><h3>一种说法</h3>'+play('sample')+'</div>'+para(day.speak[1])+'<p class="muted">'+safe(day.speak[2])+'</p></div>';
- return s+'<div class="guide"><h3>再说一次</h3>'+check(0,story?'三幅图我都说到了。':'我用完整的英文句子回答了问题。')+check(1,story?'我说清了先后顺序和结尾。':day.k===5?'我解释了原因，还追问了对方。':'我补充了理由、时间、地点或其他细节。')+check(2,'我换了一个词或补充了一句，离开范例又说了一遍。')+'</div>';
-}
+const oral=window.KETEnglish&&window.makeSpeaking?.({$,page,days,read,safe,btn,details,note,para,save,redraw,dayOf:()=>day,taskOf:()=>task});
 function edits(){
  return '<p class="sub">先在纸上改正两句，保留原意。整句写法可能不止一种，请对照要点自查。</p>'+items().map((q,i)=>'<div class="guide"><h3>'+q.id+'</h3>'+para(q.stem)+(task.show?'<div class="info"><b>参考改法</b>'+para(q.ans)+'<p>'+safe(q.why)+'</p></div>'+check(i,'我核对了这句话，并在纸上改好。'):'')+'</div>').join('')+(task.show?'':'<div class="actions">'+btn('show','我改好了，看讲解')+'</div>');
 }
@@ -158,14 +147,14 @@ function updateCount(){
 function draw(focus=true){
  const list=tasks(day);
  let s='<h2 tabindex="-1" id="sectionTitle">'+desc[tab]+'</h2>';
- s+=gradeable()?scored():tab==='W'?writing():tab==='S'?oral():edits();
- if(!gradeable()&&task.show&&!task.done)s+='<div class="actions">'+btn('done','完成自查')+'</div>';
+ s+=gradeable()?scored():tab==='W'?writing():tab==='S'?(oral?oral.render(day,task):note('口语练习没有加载完整，请刷新页面重试。','bad')):edits();
+ if(!gradeable()&&tab!=='S'&&task.show&&!task.done)s+='<div class="actions">'+btn('done','完成自查')+'</div>';
  s+='<div id="alert" role="alert"></div>';
  if(task.done){
   const next=[...list.slice(list.indexOf(tab)+1),...list].find(t=>!state[t]?.done);
   if(!next)s+=note('今天的练习都完成了。休息一下，明天先看一眼错题吧！');
   if(day.words.length)s+=details('复习今天的词语',day.words.map(([word,meaning])=>'<p><b>'+safe(word)+'</b>　'+safe(meaning)+'</p>').join(''));
-  s+='<div class="actions">'+(gradeable()?btn('again','重新练这一项','light'):btn('hide','收起范例再练','light'))+(next?btn('next','下一项 · '+title[next]):day.day<days.length?btn('nextday','下一个学习日'):'')+'</div>';
+  s+='<div class="actions">'+(tab==='S'?btn('oralReset','重新练口语','light'):gradeable()?btn('again','重新练这一项','light'):btn('hide','收起范例再练','light'))+(next?btn('next','下一项 · '+title[next]):day.day<days.length?btn('nextday','下一个学习日'):'')+'</div>';
  }
  page.innerHTML=s;
  updateCount();
@@ -200,6 +189,10 @@ page.addEventListener('click',e=>{
   save();updateCount();$('alert').textContent='';return;
  }
  if(!act)return;
+ if(tab==='S'&&act.startsWith('voice-'))return oral?.action(act.slice(6));
+ if(act==='oralReset'){
+  oral?.leave();task=state.S={a:{},checks:{}};redraw();return;
+ }
  if(act==='submit'){
   const blank=items().find(q=>!task.a[q.id]?.trim());
   if(blank){notice('请先完成 '+blank.id+'，再来核对。');const row=page.querySelector('[data-q="'+blank.id+'"]');row.querySelector('button,input').focus({preventScroll:true});row.scrollIntoView({block:'center'});row.classList.add('missing');return}
