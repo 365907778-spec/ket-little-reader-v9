@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#e7f6ff">
+<title>每日订正 · 小小认读家</title>
+<link rel="icon" href="./icon.svg">
+<link rel="stylesheet" href="daily62/desk.css?v=1">
+</head>
+<body>
+<header><div class="bar"><a class="brand" href="index.html"><span aria-hidden="true">🌳</span><span>小小认读家<small>KET Reading Garden</small></span></a><strong>每日订正</strong><a class="home" href="index.html">返回首页</a></div></header>
+<main>
+<aside>
+<div class="date card">
+<div class="topic"><div><span id="stamp"></span><h1 id="subject">每日订正</h1></div><img src="assets/review.webp" alt=""></div>
+<div class="pick"><button id="back" aria-label="上一个学习日">‹</button><select id="date" aria-label="选择练习册编号和日期"></select><button id="forward" aria-label="下一个学习日">›</button></div>
+<div class="progress"><progress max="3" value="0" id="meter" aria-label="当日完成进度"></progress><span id="done"></span></div>
+</div>
+<nav id="tabs" class="card" aria-label="今天要做的练习"></nav>
+<p class="privacy" id="save" role="status">进度保存在本机浏览器</p>
+</aside>
+<section id="paper" class="card" aria-label="每日练习"><p>正在打开练习册…</p></section>
+</main>
+<script src="daily62/days.js?v=1"></script>
+<script src="daily62/desk.js?v=1"></script>
+</body></html>

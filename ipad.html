@@ -9,6 +9,12 @@
   <meta name="description" content="听懂的词，也能一眼认出来。基于已提供教材的30天家庭认读及间隔复习。">
   <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="v9-theme.css?v=review-audio2">
   <title>小小认读家 · KET Reading Garden</title>
+  <style>
+.sidebar nav .d62-link{display:inline-flex;flex:0 0 auto;align-items:center;justify-content:center;min-height:42px;gap:5px;padding:7px 10px;font-weight:800;font-size:13px;text-decoration:none;white-space:nowrap;color:#145c46;border-radius:13px;background:#def5e7}
+.sidebar nav .d62-link:hover{background:#c9edd9}
+@media(max-width:1280px){.sidebar nav .d62-link{font-size:12px;padding:6px 7px}}
+@media(max-width:700px){.sidebar nav .d62-link{min-height:35px}}
+</style>
 </head>
 <body>
   <div class="app"><aside class="sidebar">
@@ -17,6 +23,7 @@
 <nav aria-label="主导航">
 <button data-nav="today">⌂ <span>首页</span></button>
 <button data-nav="review">↻ <span>复习小站</span><i id="review-count"></i></button>
+<a href="daily62.html" class="d62-link"><span aria-hidden="true">✓</span>每日订正</a>
 <button data-nav="ket-listening">♫ <span>KET 听力</span></button>
 <button data-nav="more">▤ <span>更多练习</span></button>
 <button data-nav="parent">⌂ <span>家长空间</span></button>
